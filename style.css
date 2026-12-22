@@ -1,12 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&display=swap');
- 
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     background-color: #8de1b0;
     color: #3c1e0d;
     font-family: 'Goudy Bookletter 1911', serif;
     text-align: center;
     margin: 0;
-    padding: 6px 20px 6px 170px;
+    padding: 12px 20px 12px 170px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -14,15 +18,15 @@ body {
     align-items: center;
 }
 
+header h1 {
+    margin: 4px 0;
+    font-size: 2.2rem;
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5);
+}
+
 header p,
 footer p {
     margin: 4px 0;
-}
-
-
-
-* {
-    box-sizing: border-box;
 }
 
 aside {
@@ -36,33 +40,41 @@ aside {
     border-right: 4px solid #1e7229;
     padding: 24px 14px;
     text-align: left;
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.25);
+    z-index: 10;
 }
 
 aside h2 {
     margin: 0 0 12px;
+    border-bottom: 2px solid #1e7229;
+    padding-bottom: 6px;
 }
- 
+
 aside a {
     display: block;
-    margin-top: 6px;
-    padding: 6px 8px;
+    margin-top: 8px;
+    padding: 6px 10px;
     color: #afe497;
     font-weight: bold;
     text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 aside a:hover {
     background: #1de4ef;
     color: #07440b;
+    transform: translateX(4px);
 }
 
 main {
     position: relative;
     width: 460px;
     height: 260px;
-    margin: 170px auto;
+    margin: 190px auto;
 }
 
+/* Desktop surface */
 section {
     position: relative;
     z-index: 2;
@@ -72,37 +84,63 @@ section {
     background-color: #644413;
     background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
     border: 7px solid #362307;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
 }
 
+/* Ruled notebook on desk */
 .notebook {
-    width: 170px;
+    width: 175px;
     height: 205px;
     margin: 0 auto;
     background-color: #ffeac2;
-    border-left: 6px solid #976123;
-    padding: 34px 16px 20px 22px;
+    background-image: repeating-linear-gradient(
+        transparent,
+        transparent 23px,
+        rgba(151, 97, 35, 0.25) 24px
+    );
+    border-left: 7px solid #976123;
+    border-radius: 2px 6px 6px 2px;
+    padding: 26px 14px 20px 18px;
     transform: rotate(-3deg);
     box-shadow: inset 14px 0 18px -10px rgba(0, 0, 0, 0.4), 0 6px 14px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
+}
+
+.notebook:hover {
+    transform: rotate(-1deg) scale(1.02);
 }
 
 .notebook h2 {
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     font-size: 1.3rem;
 }
 
 .notebook p {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     line-height: 24px;
 }
 
+/* Paper cards inside drawers */
 article,
 figure {
     margin: 0;
-    padding: 8px;
+    padding: 10px;
     background: #fffdf8;
-    font-size: 0.9rem;
+    border: 1px solid #e2d5be;
+    border-radius: 2px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    font-size: 0.88rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Keep left drawer figure sized cleanly above the song link */
+#left-drawer figure {
+    height: auto;
 }
 
 article h2,
@@ -111,13 +149,21 @@ article p {
 }
 
 article h2 {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
+    color: #362307;
+    border-bottom: 1px dashed #c4a77d;
+    padding-bottom: 3px;
 }
 
 ul {
     margin: 0;
-    padding-left: 20px;
+    padding-left: 18px;
     text-align: left;
+    line-height: 1.35;
+}
+
+li {
+    margin-bottom: 3px;
 }
 
 figure img {
@@ -125,6 +171,7 @@ figure img {
     height: 95px;
     object-fit: cover;
     display: block;
+    border: 1px solid #d4c4a8;
 }
 
 figcaption {
@@ -138,46 +185,178 @@ figcaption {
 
 .song a {
     display: inline-block;
-    padding: 4px 6px;
+    padding: 4px 10px;
     background: #fffdf8;
     color: #362307;
+    border: 1px solid #d4c4a8;
+    border-radius: 3px;
     text-decoration: none;
     font-weight: bold;
     font-size: 0.8rem;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
+.song a:hover {
+    background: #ffeac2;
+    transform: scale(1.05);
+}
+
+/* Shared drawer styling */
 .drawer {
     position: absolute;
     z-index: 1;
     padding: 10px;
     background-color: #4a320d;
+    background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
     border: 4px solid #362307;
-    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
-    transition: transform 0.4s ease;
+    border-radius: 3px;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55), 0 6px 14px rgba(0, 0, 0, 0.35);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
+    cursor: pointer;
 }
 
+/* Subtle brass handle lines on the peeking edges */
+.drawer::after {
+    content: "";
+    position: absolute;
+    background: #c99a45;
+    border: 1px solid #362307;
+    border-radius: 2px;
+}
+
+/* TOP DRAWER */
 #top-drawer {
     top: -24px;
     left: 80px;
     width: 300px;
     height: 185px;
-    padding-top: 30px;
+    padding-top: 28px;
+}
+
+#top-drawer::after {
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 5px;
 }
 
 #top-drawer:hover {
-    transform: translateY(-135px);
+    transform: translateY(-138px);
 }
 
+/* BOTTOM DRAWER */
+#bottom-drawer {
+    bottom: -24px;
+    left: 80px;
+    width: 300px;
+    height: 185px;
+    padding-bottom: 28px;
+}
+
+#bottom-drawer::after {
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 5px;
+}
+
+#bottom-drawer:hover {
+    transform: translateY(138px);
+}
+
+/* LEFT DRAWER */
 #left-drawer {
     top: 25px;
     left: -24px;
     width: 220px;
     height: 210px;
-    padding-left: 30px;
+    padding-left: 28px;
     padding-right: 32px;
 }
 
-#left-drawer:hover {
-    transform: translateX(-165px);
+#left-drawer::after {
+    left: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 44px;
 }
 
+#left-drawer:hover {
+    transform: translateX(-168px);
+}
+
+/* RIGHT DRAWER */
+#right-drawer {
+    top: 25px;
+    right: -24px;
+    width: 220px;
+    height: 210px;
+    padding-right: 28px;
+    padding-left: 32px;
+}
+
+#right-drawer::after {
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 44px;
+}
+
+#right-drawer:hover {
+    transform: translateX(168px);
+}
+
+/* === OPTIONAL: ROOM FLOOR GRID & AMBIENT LIGHTING === */
+body {
+    background-color: #8de1b0;
+    background-image:
+        radial-gradient(circle at 55% 50%, rgba(255, 255, 255, 0.35) 0%, rgba(7, 68, 11, 0.14) 100%),
+        linear-gradient(rgba(7, 68, 11, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(7, 68, 11, 0.08) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+
+/* === OPTIONAL: SIDEBAR TRIM & DOUBLE BORDER === */
+aside {
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 2px,
+        transparent 2px,
+        transparent 8px
+    );
+    border-right: 5px solid #1e7229;
+    box-shadow:
+        inset -3px 0 0 #1de4ef,
+        4px 0 16px rgba(0, 0, 0, 0.35);
+}
+
+.song a {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #ffeac2;
+    color: #362307;
+    border: 1px solid #976123;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 0 #976123;
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.song a:hover {
+    background: #c99a45;
+    color: #fffdf8;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 0 #362307;
+}
+
+.song a:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #362307;
+}
